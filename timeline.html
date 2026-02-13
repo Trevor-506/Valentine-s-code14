@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story</title>
+<style>
+body {margin:0; font-family:Arial; background:#ffe6eb; text-align:center; overflow:hidden;}
+section {padding:40px 20px;}
+.hero {background:#ff4d6d; color:white;}
+.timeline div {margin:20px auto; width:90%; max-width:300px; padding:15px; background:white; border-radius:10px;}
+button {padding:10px 20px; border:none; background:#ff4d6d; color:white; border-radius:20px; cursor:pointer;}
+.floating-heart {position:absolute; font-size:16px; animation:floatUp 4s linear infinite; opacity:0.7;}
+@keyframes floatUp {0%{transform:translateY(0);}100%{transform:translateY(-500px); opacity:0;}}
+</style>
+  <a href="index.html">Home</a>
+  <a href="love-letter.html">Story</a>
+  <a href="timeline.html">Love</a>
+</head>
+<body>
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+<button onclick="toggleMusic()">🎵 Music</button>
+
+<section class="hero"><h1>Our Beautiful Story ❤️</h1><p>Every moment with you matters</p></section>
+
+<section class="timeline"><h2>How It All Started</h2>
+<div>💌 First time we talked</div>
+<div>🌸 First time we laughed together</div>
+<div>❤️ The moment I realized I love you</div>
+</section>
+
+<section><h2>Countdown to Forever</h2><p id="countdown"></p><button onclick="surprise()">Click For Surprise</button></section>
+
+<script>
+let futureDate=new Date("Feb 14, 2026 00:00:00").getTime();
+let x=setInterval(function(){let now=new Date().getTime(); let distance=futureDate-now; let days=Math.floor(distance/(1000*60*60*24)); document.getElementById("countdown").innerHTML=days+" days left ❤️";},1000);
+function surprise(){alert("No matter where life takes us, I choose you. Always. ❤️");}
+function toggleMusic(){const m=document.getElementById('bgMusic'); m.paused?m.play():m.pause();}
+function addHearts(){for(let j=0;j<20;j++){let heart=document.createElement('div'); heart.className='floating-heart'; heart.innerHTML='❤️'; heart.style.left=Math.random()*100+'%'; heart.style.fontSize=12+Math.random()*20+'px'; heart.style.animationDuration=3+Math.random()*3+'s'; document.body.appendChild(heart); setTimeout(()=>{heart.remove();},5000);}} 
+setInterval(addHearts,2000);
+</script>
+</body>
+</html>
